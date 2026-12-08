@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+[data-theme="dark"] {
+  --status-warning: #a66c28;
+  --status-warning-text: #c28338;
+  --status-warning-bg: rgba(166, 108, 40, 0.16);
+  --status-warning-border: rgba(166, 108, 40, 0.34);
+  --status-danger: #9e3b3b;
+  --status-danger-text: #bd5353;
+  --status-danger-bg: rgba(158, 59, 59, 0.18);
+  --status-danger-border: rgba(158, 59, 59, 0.36);
+  --bg-page: #0e0f10;
+  --surface-card: radial-gradient(circle at 20% 0%, #232529 0%, #161719 70%);
+  --surface-sub: linear-gradient(125deg, #1f2124 0%, #161719 100%);
+  --surface-input: #1a1b1e;
+  --surface-input-focus: #202226;
+  --surface-pill: #232528;
+  --surface-hover: #282b30;
+  --border-subtle: #2b2d31;
+  --border-strong: #3a3d45;
+  --text-primary: #f2f3f5;
+  --text-secondary: #cfd2d9;
+  --text-muted: #8c9099;
+  --accent: #cfd2da;
+  --accent-contrast: #141517;
+  --accent-gradient: linear-gradient(180deg, #cfd2da 0%, #aeb2bc 100%);
+  --accent-soft: rgba(207, 210, 218, 0.12);
+  --radar-fill-top: rgba(212, 215, 223, 0.34);
+  --radar-fill-bottom: rgba(133, 137, 148, 0.14);
+  --ring-track: #2e3036;
+  --dot-0: #d0d3db;
+  --dot-1: #a3a7b2;
+  --dot-2: #7b7f8a;
+  --dot-3: #5a5e67;
+  --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="orange"] {
+  --status-warning: #f59e0b;
+  --status-warning-text: #d97706;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-warning-border: rgba(245, 158, 11, 0.35);
+  --status-danger: #ef4444;
+  --status-danger-text: #dc2626;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
+  --status-danger-border: rgba(239, 68, 68, 0.35);
+  --bg-page: #f6f4ef;
+  --surface-card: radial-gradient(circle at 18% 0%, #ffffff 0%, #fcfaf6 75%);
+  --surface-sub: linear-gradient(125deg, #ffffff 0%, #faf7f2 100%);
+  --surface-input: #f3f0e8;
+  --surface-input-focus: #ffffff;
+  --surface-pill: #ebe6dc;
+  --surface-hover: #efeae0;
+  --border-subtle: #e4dfd3;
+  --border-strong: #d3cbbd;
+  --text-primary: #181715;
+  --text-secondary: #43403b;
+  --text-muted: #78736a;
+  --accent: #ea580c;
+  --accent-contrast: #ffffff;
+  --accent-gradient: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+  --accent-soft: rgba(234, 88, 12, 0.11);
+  --radar-fill-top: rgba(249, 115, 22, 0.32);
+  --radar-fill-bottom: rgba(234, 88, 12, 0.08);
+  --ring-track: #e8e3d8;
+  --dot-0: #ea580c;
+  --dot-1: #fb923c;
+  --dot-2: #78716c;
+  --dot-3: #a8a29e;
+  --shadow-card: 0 14px 32px rgba(24, 23, 21, 0.06);
+}
+
+[data-theme="blue"] {
+  --status-warning: #f59e0b;
+  --status-warning-text: #d97706;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-warning-border: rgba(245, 158, 11, 0.35);
+  --status-danger: #ef4444;
+  --status-danger-text: #dc2626;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
+  --status-danger-border: rgba(239, 68, 68, 0.35);
+  --bg-page: #f3f6fb;
+  --surface-card: radial-gradient(circle at 18% 0%, #ffffff 0%, #f8faff 75%);
+  --surface-sub: linear-gradient(125deg, #ffffff 0%, #f6f9fe 100%);
+  --surface-input: #eef2f9;
+  --surface-input-focus: #ffffff;
+  --surface-pill: #e4ebf5;
+  --surface-hover: #e9eff8;
+  --border-subtle: #dce4f0;
+  --border-strong: #c6d2e4;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-contrast: #ffffff;
+  --accent-gradient: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  --accent-soft: rgba(37, 99, 235, 0.11);
+  --radar-fill-top: rgba(59, 130, 246, 0.30);
+  --radar-fill-bottom: rgba(37, 99, 235, 0.08);
+  --ring-track: #e2e8f0;
+  --dot-0: #2563eb;
+  --dot-1: #38bdf8;
+  --dot-2: #64748b;
+  --dot-3: #94a3b8;
+  --shadow-card: 0 14px 32px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}

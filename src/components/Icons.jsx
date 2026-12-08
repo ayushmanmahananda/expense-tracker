@@ -1,4 +1,4 @@
-export function ProgressRing({ percentage, label }) {
+export function ProgressRing({ percentage, label, statusColor = "var(--accent)" }) {
   const radius = 26;
   const circumference = 2 * Math.PI * radius;
   const clamped = Math.max(0, Math.min(100, percentage));
@@ -15,12 +15,15 @@ export function ProgressRing({ percentage, label }) {
           r={radius}
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
+          style={{ stroke: statusColor }}
         />
       </svg>
       <span className="ring-text">{label}</span>
     </div>
   );
 }
+
+// Keep your existing CategoryIcon function right below ProgressRing untouched
 
 export function CategoryIcon({ category }) {
   switch (category) {

@@ -5,7 +5,14 @@ import SummaryCard from "./components/SummaryCard.jsx";
 import AddExpense from "./components/AddExpense.jsx";
 import ExpenseList from "./components/ExpenseList.jsx";
 
+import "./styles/themes.css";
+import "./styles/layout.css";
+import "./styles/analytics.css";
+import "./styles/overview.css";
+import "./styles/transactions.css";
+
 const CATEGORIES = ["Food", "Transport", "Shopping", "Bills", "Entertainment", "Other"];
+const THEMES = ["dark", "orange", "blue"];
 
 const buildSampleExpenses = (baseTime) => [
   { id: 101, title: "Specialty Coffee & Bagel", amount: 340, category: "Food", paymentMethod: "UPI", date: "7 Dec 2026", createdAt: baseTime - 86400000 * 1 },
@@ -25,7 +32,17 @@ export default function App() {
       return [];
     }
   });
-  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
+
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    return THEMES.includes(saved) ? saved : "dark";
+  });
+
+  const [monthlyBudget, setMonthlyBudget] = useState(() => {
+    const saved = Number(localStorage.getItem("monthlyBudget"));
+    return saved > 0 ? saved : 10000;
+  });
+
   const [activePeriod, setActivePeriod] = useState("All Time");
   const [referenceNow, setReferenceNow] = useState(() => Date.now());
 
@@ -38,9 +55,10 @@ export default function App() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const THEMES = ["dark", "orange", "blue"];
-  
-  // Inside App():
+  useEffect(() => {
+    localStorage.setItem("monthlyBudget", String(monthlyBudget));
+  }, [monthlyBudget]);
+
   const toggleTheme = () => {
     setTheme((prev) => {
       const nextIndex = (THEMES.indexOf(prev) + 1) % THEMES.length;
@@ -126,6 +144,8 @@ export default function App() {
           allTimeTotal={allTimeTotal}
           expenses={filteredExpenses}
           categories={CATEGORIES}
+          monthlyBudget={monthlyBudget}
+          onUpdateBudget={setMonthlyBudget}
         />
         <AddExpense addExpense={addExpense} categories={CATEGORIES} />
       </section>
